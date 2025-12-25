@@ -19,9 +19,9 @@ export class UserController {
     }
 
 
-    @Get(':id')
-    async getUser(@Param('id') id: string): Promise<User> {
-        return await this.userService.getUserById(id)
+    @Get(':email')
+    async getUser(@Param('email') email: string): Promise<User> {
+        return await this.userService.getUserByEmail(email)
     }
 
 

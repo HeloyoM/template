@@ -8,6 +8,8 @@ import { User } from './models/user.entity';
 import { RefreshSession } from './models/refreshSession.entity';
 import { UserService } from './user/user.service';
 import { UserController } from './user/user.controller';
+import { LocalStrategy } from './local/local.strategy';
+import { JwtStrategy } from './jwt/jwt.strategy';
 
 @Module({
     imports: [
@@ -24,7 +26,7 @@ import { UserController } from './user/user.controller';
         ]),
     ],
     controllers: [AuthController, UserController],
-    providers: [AuthService, UserService],
-    exports: [AuthService]
+    providers: [AuthService, UserService, LocalStrategy, JwtStrategy],
+    exports: [AuthService, UserService]
 })
 export class AuthModule { }

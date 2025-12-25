@@ -7,23 +7,24 @@ import { LoginResultDto } from './dto/loginResult.dto';
 import { RefreshSession } from './models/refreshSession.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { UserService } from './user/user.service';
 
 @Injectable()
 export class AuthService {
     constructor(
+        private userService: UserService,
         private readonly jwtService: JwtService,
     ) { }
 
 
     async validateUser(email: string, pass: string): Promise<any> {
-        // const user = await this.userService.getUserById(email)
-
-        // if (user && await bcrypt.compare(pass, user.password)) {
-        //     const { password, ...result } = user
-
-        //     return result
-        // }
-        // return null
+        const user = await this.userService.getUserByEmail(email);
+        console.log({ user })
+        if (user && await bcrypt.compare(pass, user.password)) {
+            const { password, ...result } = user;
+            return result;
+        }
+        return null;
     }
 
     async logout(user_id: string) {

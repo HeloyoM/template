@@ -18,15 +18,15 @@ export class UserService {
         return await this.userRepository.find({ select: ['id', 'active'] });
     }
 
-    async getUserById(id: string): Promise<User> {
+    async getUserByEmail(email: string): Promise<User> {
+
         let user: User | null = await this.userRepository.findOne({
-            where: { id },
+            where: { email },
             select: ['id', 'active', 'password', 'firstName', 'lastName', 'imgSrc', 'mobile']
         });
+        // if (!user) throw new NotFoundException('User is not found');
 
-        if (!user) throw new NotFoundException('User is not found');
-
-        return user;
+        return user as User;
     }
 
 
@@ -43,13 +43,13 @@ export class UserService {
     }
 
     async removeUser(id: string) {
-        let user: User = await this.getUserById(id);
+        let user: User = await this.getUserByEmail(id);
 
         return await this.userRepository.remove(user);
     }
 
     async updateUser(id: string, updateUserDto: UpdateUserDto) {
-        let user: User = await this.getUserById(id);
+        let user: User = await this.getUserByEmail(id);
 
         user.password = updateUserDto.password; // user can change only password
 
