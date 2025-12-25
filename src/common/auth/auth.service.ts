@@ -4,9 +4,6 @@ import * as bcrypt from 'bcryptjs';
 import { LoginDto } from './dto/login.dto';
 import { AceessTokenPayload } from './models/token.model';
 import { LoginResultDto } from './dto/loginResult.dto';
-import { RefreshSession } from './models/refreshSession.entity';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import { UserService } from './user/user.service';
 
 @Injectable()

@@ -35,9 +35,13 @@ export class UserService {
 
         newUser.id = UUID.v6();
         newUser.email = createUserDto.email;
+        newUser.firstName = '';
+        newUser.lastName = '';
+        newUser.mobile = '';
+        newUser.imgSrc = '';
         newUser.password = await bcrypt.hash(createUserDto.password, 12);
         newUser.active = true;
-
+        
         await this.userRepository.save(newUser);
         return true;
     }

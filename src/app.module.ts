@@ -3,6 +3,9 @@ import { AuthModule } from '@template/common/auth/auth.module';
 import { DatabaseModule } from './database/database.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { WeatherService } from './weather/weather.service';
+import { WeatherController } from './weather/weather.controller';
+import { WeatherModule } from './weather/weather.module';
 import typeormCommon from './config/typeorm.common';
 
 @Module({
@@ -27,6 +30,9 @@ import typeormCommon from './config/typeorm.common';
 
 
     DatabaseModule.register(Scope.REQUEST),
+
+
+    WeatherModule,
 
   ],
   controllers: [],
