@@ -9,6 +9,9 @@ jobs:
   docker:
     runs-on: ubuntu-latest
 
+    env:
+      DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
+
     steps:
       # Step 1: Checkout repository
       - name: Checkout code
